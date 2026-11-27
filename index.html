@@ -24,6 +24,7 @@
       --laranja: #ed5f18;
       --lima: #93cc4b;
       --ambar: #f7b828;
+      --suave: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
@@ -34,9 +35,11 @@
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.4;
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
     }
     main {
       position: relative;
+      isolation: isolate;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -44,119 +47,200 @@
       padding: 40px 16px 40px;
       overflow: hidden;
     }
-    .brilho {
+
+    /* Fundo: duas manchas de luz (verde-limão em cima, âmbar embaixo) que se mexem devagar */
+    .luz {
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(10px);
+    }
+    .luz-lima {
+      top: -18%;
+      left: 50%;
+      width: 120%;
+      height: 55%;
+      margin-left: -60%;
+      background: radial-gradient(closest-side, rgba(147, 204, 75, 0.22), transparent);
+      animation: deriva-a 16s ease-in-out infinite alternate;
+    }
+    .luz-ambar {
+      bottom: -12%;
+      right: -25%;
+      width: 100%;
+      height: 45%;
+      background: radial-gradient(closest-side, rgba(247, 184, 40, 0.18), transparent);
+      animation: deriva-b 19s ease-in-out infinite alternate;
+    }
+
+    /* Topo */
+    header { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .logo-area { position: relative; width: 192px; height: 192px; animation: logo-pop 0.7s var(--suave) both; }
+    .logo-halo {
       position: absolute;
       inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(60% 40% at 50% 0%, rgba(147, 204, 75, 0.18) 0%, transparent 70%),
-        radial-gradient(50% 35% at 80% 90%, rgba(247, 184, 40, 0.14) 0%, transparent 70%);
-    }
-    header { display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .logo {
-      width: 184px;
-      height: 184px;
       border-radius: 50%;
-      background: radial-gradient(circle, #e6f5d3 0%, #d3ecb4 100%);
-      box-shadow: 0 0 0 18px rgba(147, 204, 75, 0.10), 0 0 60px rgba(147, 204, 75, 0.35);
+      background: var(--lima);
+      filter: blur(28px);
+      opacity: 0.4;
+      animation: halo 4.5s ease-in-out infinite;
+    }
+    .logo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 18px 40px -18px rgba(14, 49, 17, 0.35);
+      animation: flutuar 5s ease-in-out 0.8s infinite;
     }
-    .logo img { width: 78%; height: 78%; object-fit: contain; }
+    .logo img { width: 100%; height: 100%; object-fit: contain; }
     h1 {
-      margin-top: 32px;
+      margin-top: 24px;
       font-size: 26px;
       font-weight: 900;
       letter-spacing: -0.01em;
       color: var(--verde);
       text-transform: uppercase;
     }
-    .slogan { margin-top: 6px; font-size: 16px; font-weight: 600; color: var(--laranja); }
-    .apoio { margin-top: 16px; max-width: 260px; font-size: 15px; color: var(--texto-suave); }
-    nav { width: 100%; max-width: 400px; margin-top: 36px; display: flex; flex-direction: column; gap: 18px; }
+    .slogan { margin-top: 8px; font-size: 16px; font-weight: 600; color: var(--laranja); }
+    .apoio { margin-top: 12px; max-width: 260px; font-size: 15px; color: var(--texto-suave); }
+
+    /* Entrada: cada parte sobe um pouco e aparece, uma depois da outra */
+    .surge { animation: surgir 0.6s var(--suave) both; animation-delay: var(--atraso, 0ms); }
+
+    /* Botões */
+    nav { width: 100%; max-width: 420px; margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
     .botao {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       min-height: 92px;
-      padding: 18px 22px 18px 20px;
-      border-radius: 28px;
+      padding: 20px 22px 20px 20px;
+      border-radius: 24px;
       text-decoration: none;
       color: var(--verde-claro);
       box-shadow: 0 10px 24px -12px rgba(14, 49, 17, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: translate 0.3s ease-out, scale 0.3s ease-out, box-shadow 0.3s ease-out;
     }
-    .botao:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgba(14, 49, 17, 0.5); }
-    .botao:active { transform: translateY(0); }
-    .botao:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
     .verde { background: var(--verde); }
     .laranja { background: var(--laranja); box-shadow: 0 10px 24px -12px rgba(237, 95, 24, 0.55); }
+    .botao:hover { translate: 0 -4px; scale: 1.02; box-shadow: 0 18px 32px -14px rgba(14, 49, 17, 0.55); }
+    .laranja:hover { box-shadow: 0 18px 32px -14px rgba(237, 95, 24, 0.65); }
+    .botao:active { translate: 0 0; scale: 0.98; }
+    .botao:focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; }
+
+    /* O brilho: uma faixa de luz que atravessa o botão.
+       No celular passa sozinho de tempos em tempos, descendo de um botão para o outro.
+       No computador também passa quando a setinha do mouse entra no botão. */
+    .botao::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+      animation: brilho-auto 7s ease-out infinite;
+      animation-delay: calc(var(--atraso, 0ms) + 1.4s);
+    }
+    .botao:hover::after { animation: brilho 0.9s ease-out; }
+
     .icone {
       flex: none;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+      transition: transform 0.3s ease-out;
     }
+    .botao:hover .icone { transform: scale(1.1) rotate(-4deg); }
     .icone svg, .seta svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .seta svg { width: 18px; height: 18px; }
+    .seta { flex: none; opacity: 0.8; transition: transform 0.3s ease-out, opacity 0.3s ease-out; }
+    .seta svg { width: 20px; height: 20px; }
+    .botao:hover .seta { transform: translate(2px, -2px); opacity: 1; }
     .textos { flex: 1; min-width: 0; }
     .textos strong { display: block; font-size: 18px; font-weight: 700; }
     .textos span { display: block; margin-top: 2px; font-size: 14px; opacity: 0.92; }
-    .seta { flex: none; opacity: 0.9; }
+
     footer { margin-top: 56px; text-align: center; }
     footer strong { display: block; font-size: 13px; font-weight: 800; color: var(--verde); text-transform: uppercase; letter-spacing: 0.02em; }
     footer span { display: block; margin-top: 2px; font-size: 12px; color: var(--texto-suave); }
+
+    @keyframes surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes logo-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    @keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes halo { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.08); } }
+    @keyframes brilho { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(220%) skewX(-20deg); } }
+    @keyframes brilho-auto {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      13%, 100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes deriva-a { from { transform: translate(-4%, 0) scale(1); } to { transform: translate(4%, 3%) scale(1.08); } }
+    @keyframes deriva-b { from { transform: translate(0, 0) scale(1); } to { transform: translate(-10%, -6%) scale(1.12); } }
+
+    /* Quem pediu ao celular para reduzir animações vê a página parada */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <div class="brilho" aria-hidden="true"></div>
+    <div class="luz luz-lima" aria-hidden="true"></div>
+    <div class="luz luz-ambar" aria-hidden="true"></div>
 
     <header>
-      <div class="logo"><img src="logo.png" alt="Logo do Ismael Supermercado" width="500" height="500"></div>
-      <h1>Ismael Supermercado</h1>
-      <p class="slogan">Onde é gostoso comprar.</p>
-      <p class="apoio">Tudo o que sua família precisa em um só lugar.</p>
+      <div class="logo-area">
+        <div class="logo-halo" aria-hidden="true"></div>
+        <div class="logo"><img src="logo.png" alt="Logo do Ismael Supermercado" width="500" height="500"></div>
+      </div>
+      <h1 class="surge" style="--atraso: 80ms">Ismael Supermercado</h1>
+      <p class="slogan surge" style="--atraso: 160ms">Onde é gostoso comprar.</p>
+      <p class="apoio surge" style="--atraso: 220ms">Tudo o que sua família precisa em um só lugar.</p>
     </header>
 
     <nav aria-label="Links do Ismael Supermercado">
-      <a class="botao verde" href="https://wa.me/5537998167831" target="_blank" rel="noopener">
+      <a class="botao verde surge" style="--atraso: 280ms" href="https://wa.me/5537998167831" target="_blank" rel="noopener">
         <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
         <span class="textos"><strong>Fale conosco</strong><span>Atendimento rápido pelo WhatsApp.</span></span>
         <span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
       </a>
 
-      <a class="botao verde" href="tel:+553734261411">
+      <a class="botao verde surge" style="--atraso: 360ms" href="tel:+553734261411">
         <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
         <span class="textos"><strong>Ligue para nós</strong><span>(37) 3426-1411</span></span>
         <span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
       </a>
 
-      <a class="botao laranja" href="https://maps.google.com/?q=Rua+Jo%C3%A3o+Soares+de+Souza,+360,+Campos+Altos,+MG" target="_blank" rel="noopener">
+      <a class="botao laranja surge" style="--atraso: 440ms" href="https://maps.google.com/?q=Rua+Jo%C3%A3o+Soares+de+Souza,+360,+Campos+Altos,+MG" target="_blank" rel="noopener">
         <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
         <span class="textos"><strong>Como chegar</strong><span>Rua João Soares de Souza, 360, Campos Altos (MG)</span></span>
         <span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
       </a>
 
-      <a class="botao laranja" href="https://search.google.com/local/writereview?placeid=ChIJyaW9xB8rspQRodVdT-Mcp0Q" target="_blank" rel="noopener">
+      <a class="botao laranja surge" style="--atraso: 500ms" href="https://search.google.com/local/writereview?placeid=ChIJyaW9xB8rspQRodVdT-Mcp0Q" target="_blank" rel="noopener">
         <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         <span class="textos"><strong>Avalie no Google</strong><span>Sua opinião ajuda a melhorar nosso atendimento.</span></span>
         <span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
       </a>
 
-      <a class="botao laranja" href="https://chat.whatsapp.com/IgVmDGXqRvU0fwOCdggVWY" target="_blank" rel="noopener">
+      <a class="botao laranja surge" style="--atraso: 580ms" href="https://chat.whatsapp.com/IgVmDGXqRvU0fwOCdggVWY" target="_blank" rel="noopener">
         <span class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
         <span class="textos"><strong>Entre em nosso grupo de ofertas!</strong><span>Receba promoções e novidades em primeira mão.</span></span>
         <span class="seta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
       </a>
     </nav>
 
-    <footer>
+    <footer class="surge" style="--atraso: 640ms">
       <strong>Ismael Supermercado</strong>
       <span>Onde é gostoso comprar.</span>
     </footer>

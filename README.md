@@ -2,7 +2,7 @@
 
 Página de links do Instagram do Ismael Supermercado (Campos Altos, MG), no endereço bio.ismaelsupermercado.com.br.
 
-Ela foi refeita em 27/11/2026 a partir da página que estava no Lovable, com os mesmos textos, cores, logo e links. A única mudança foi no endereço do botão "Como chegar", que perdeu o travessão.
+Ela foi refeita em 27/11/2026 a partir da página que estava no Lovable, com os mesmos textos, cores, logo e links. O endereço do botão "Como chegar" perdeu o travessão, e as animações ganharam um brilho que passa sozinho pelos botões no celular, o logo flutuando e o fundo se mexendo devagar. Quem deixa o celular com "reduzir movimento" ligado vê a página parada.
 
 ## O que tem aqui
 
